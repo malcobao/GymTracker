@@ -48,6 +48,17 @@ abstract final class Validation {
   static const minAge = 10;
   static const maxAge = 100;
 
+  // User data for the AI features (database version 2).
+  static const maxWorkHoursPerWeek = 100;
+  static const minSleepHours = 3.0;
+  static const maxSleepHours = 14.0;
+  static const maxDailySteps = 60000;
+  static const minSessionMinutes = 15;
+  static const maxSessionMinutes = 240;
+  static const maxBaselineReps = 20;
+  static const maxRir = 5;
+  static const maxInjuryNotesLength = 200;
+
   /// A required name of at most [max] characters that is not in [taken]
   /// (compared without case, like the database's `COLLATE NOCASE` index).
   static FieldError? name(

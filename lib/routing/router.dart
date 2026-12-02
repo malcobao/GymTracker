@@ -13,6 +13,8 @@ import '../ui/routines/routine_list_screen.dart';
 import '../ui/settings/settings_screen.dart';
 import '../ui/shell/app_shell.dart';
 import '../ui/statistics/statistics_screen.dart';
+import '../ui/training_profile/calibration_screen.dart';
+import '../ui/training_profile/training_profile_screen.dart';
 import '../ui/workout/workout_screen.dart';
 import 'routes.dart';
 
@@ -96,6 +98,14 @@ GoRouter createRouter(SessionController session) => GoRouter(
       ],
     ),
     // Full-screen pages above the tabs.
+    GoRoute(
+      path: Routes.trainingProfile,
+      pageBuilder: (_, state) => _slide(state, const TrainingProfileScreen()),
+    ),
+    GoRoute(
+      path: Routes.calibration,
+      pageBuilder: (_, state) => _slide(state, const CalibrationScreen()),
+    ),
     GoRoute(
       path: Routes.workoutPattern,
       pageBuilder: (_, state) => _slide(

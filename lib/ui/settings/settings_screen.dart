@@ -11,6 +11,7 @@ import '../core/app_theme.dart';
 import '../core/labels.dart';
 import '../core/view_models/session_controller.dart';
 import '../core/view_models/settings_controller.dart';
+import '../core/view_models/training_profile_controller.dart';
 import '../core/widgets/dialogs.dart';
 import '../core/widgets/state_views.dart';
 import 'language_picker.dart';
@@ -79,6 +80,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final settings = context.watch<SettingsController>();
     final session = context.watch<SessionController>();
     final profile = session.profile;
+    final training = context.watch<TrainingProfileController>().profile;
     final theme = Theme.of(context);
     final sections = <Widget>[
       // ---- profile ----
@@ -109,6 +111,52 @@ class _SettingsScreenState extends State<SettingsScreen> {
               icon: const Icon(Icons.edit),
               onPressed: () => context.push(Routes.profile),
             ),
+          ),
+        ),
+      // ---- training profile (data for the AI features) ----
+      if (profile != null && training != null)
+        Card(
+          child: Column(
+            children: [
+              ListTile(
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: AppTheme.space4,
+                  vertical: AppTheme.space2,
+                ),
+                leading: Icon(
+                  Icons.assignment_ind_outlined,
+                  color: theme.colorScheme.primary,
+                ),
+                title: Text(l10n.trainingProfile),
+                subtitle: Text(
+                  !training.isAnswered
+                      ? l10n.tpNotAnswered
+                      : [
+                          l10n.weeklySummary(
+                            training.daysPerWeek,
+                            training.minutesPerWeek,
+                          ),
+                          l10n.injuryCount(training.injuries.length),
+                          if (training.calibration?.completedOn
+                              case final date?)
+                            l10n.calibrationDone(context.fmt.date(date)),
+                        ].join(' · '),
+                ),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push(Routes.trainingProfile),
+              ),
+              if (training.calibrationPending)
+                ListTile(
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: AppTheme.space4,
+                  ),
+                  leading: Icon(Icons.tune, color: theme.colorScheme.primary),
+                  title: Text(l10n.calibrationRecord),
+                  subtitle: Text(l10n.calibrationBannerText),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push(Routes.calibration),
+                ),
+            ],
           ),
         ),
       // ---- appearance ----

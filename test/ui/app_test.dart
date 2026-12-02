@@ -151,7 +151,11 @@ void main() {
   ) async {
     await pumpApp(tester, withSampleData: true);
     final before = (await db.query('workout_sets')).length;
-    await tester.tap(find.text('Push day'));
+    // Tap the start of the title: the floating button may cover its centre
+    // now that the training-profile reminder sits above the list.
+    await tester.tapAt(
+      tester.getTopLeft(find.text('Push day')) + const Offset(8, 8),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text("Start today's workout"));
     await tester.pumpAndSettle();
@@ -181,5 +185,156 @@ void main() {
     final sets = await db.query('workout_sets');
     expect(sets.length, before + 1);
     expect(sets.last['weight_kg'], 72.5);
+  });
+
+  Future<void> tapVisible(WidgetTester tester, Finder finder) async {
+    await tester.scrollUntilVisible(
+      finder,
+      200,
+      scrollable: find
+          .byWidgetPredicate(
+            (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+          )
+          .last,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(finder);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets(
+    'training profile: a beginner answers, plans and records a calibration',
+    (tester) async {
+      await pumpApp(tester); // sample profile: beginner
+      expect(find.text('Complete your training profile'), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, 'Start'));
+      await tester.pumpAndSettle();
+      expect(find.text('Step 1 of 4'), findsOneWidget);
+
+      // Step 1: both choices are required.
+      await tester.tap(find.widgetWithText(FilledButton, 'Next'));
+      await tester.pumpAndSettle();
+      expect(find.text('This field is required'), findsOneWidget);
+      await tester.tap(find.text('Night shift'));
+      await tapVisible(tester, find.text('Sitting'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Next'));
+      await tester.pumpAndSettle();
+
+      // Step 2: at least one day.
+      expect(find.text('Step 2 of 4'), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, 'Next'));
+      await tester.pumpAndSettle();
+      expect(find.text('Choose at least one day'), findsOneWidget);
+      await tester.tap(find.text('Mon'));
+      await tester.tap(find.text('Thu'));
+      await tester.pumpAndSettle();
+      expect(find.text('2 days · 120 min per week'), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, 'Next'));
+      await tester.pumpAndSettle();
+
+      // Step 3: an injury with its severity.
+      await tapVisible(tester, find.text('Knee'));
+      await tapVisible(tester, find.text('Moderate'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Next'));
+      await tester.pumpAndSettle();
+
+      // Step 4: beginners get the calibration plan instead of lift inputs.
+      expect(find.text('Calibration session'), findsOneWidget);
+      expect(find.text('Goblet squat'), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, 'Finish'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('My routines'), findsOneWidget);
+      expect(find.text('Calibration pending'), findsOneWidget);
+      expect((await db.query('lifestyle')).single['work_schedule'], 'night');
+      expect(await db.query('training_availability'), hasLength(2));
+      expect((await db.query('injuries')).single['severity'], 'moderate');
+      expect(await db.query('calibration_sessions'), hasLength(1));
+
+      // Record the calibration: weight and reps in reserve.
+      await tester.tap(find.widgetWithText(FilledButton, 'Record'));
+      await tester.pumpAndSettle();
+      final card = find.ancestor(
+        of: find.text('Goblet squat'),
+        matching: find.byType(Card),
+      );
+      await tester.enterText(
+        find.descendant(
+          of: card,
+          matching: find.widgetWithText(TextFormField, 'Weight'),
+        ),
+        '12',
+      );
+      await tester.tap(find.descendant(of: card, matching: find.text('1')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('close to your limit'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 5)); // snack bar goes away
+      await tester.pumpAndSettle();
+      await tapVisible(tester, find.widgetWithText(FilledButton, 'Save'));
+
+      expect(find.text('Calibration pending'), findsNothing);
+      final baseline = (await db.query('strength_baselines')).single;
+      expect(baseline['movement_code'], 'goblet_squat');
+      expect(baseline['rir'], 1);
+      expect(baseline['source'], 'calibration');
+    },
+  );
+
+  testWidgets('training profile: intermediate users type their lifts', (
+    tester,
+  ) async {
+    await pumpApp(tester, language: 'es');
+    await tester.tap(find.widgetWithText(FilledButton, 'Empezar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Perfil de entrenamiento'), findsOneWidget);
+    await tester.tap(find.text('De día'));
+    await tapVisible(tester, find.text('De pie o caminando'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Siguiente'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('lun'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Siguiente'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Intermedio'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Siguiente'));
+    await tester.pumpAndSettle();
+
+    // At least one lift is required; a half-typed lift is not accepted.
+    await tester.tap(find.widgetWithText(FilledButton, 'Terminar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Completa al menos un movimiento'), findsOneWidget);
+    final squat = find.ancestor(
+      of: find.text('Sentadilla'),
+      matching: find.byType(Card),
+    );
+    await tester.enterText(
+      find.descendant(
+        of: squat,
+        matching: find.widgetWithText(TextFormField, 'Peso'),
+      ),
+      '100',
+    );
+    await tester.tap(find.widgetWithText(FilledButton, 'Terminar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ingresa peso y repeticiones'), findsOneWidget);
+    await tester.enterText(
+      find.descendant(
+        of: squat,
+        matching: find.widgetWithText(TextFormField, 'Reps'),
+      ),
+      '5',
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('1RM est. 116,7 kg'), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, 'Terminar'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Completa tu perfil de entrenamiento'), findsNothing);
+    final lift = (await db.query('strength_baselines')).single;
+    expect(lift['weight_kg'], 100);
+    expect(lift['source'], 'reported');
+    expect(
+      (await db.query('profile')).single['experience_level'],
+      'intermediate',
+    );
   });
 }

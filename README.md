@@ -14,6 +14,10 @@ Spanish.
   records; filters, grouping, sorting, totals, copy as CSV.
 - **Settings**: profile, language, light/dark theme, accent colour, kg/lb,
   database row counts, load sample data, delete all data.
+- **Training profile** (data for the AI features): work schedule, sleep,
+  daily steps, training days and minutes, experience, injuries, preferred
+  sports/cardio, and strength (typed lifts, or a calibration session for
+  beginners).
 
 Database design, integrity rules and where each CRUD operation lives:
 [`docs/DATABASE.md`](docs/DATABASE.md). Decisions: [`docs/DECISIONS.md`](docs/DECISIONS.md).
@@ -66,6 +70,7 @@ lib/
     repositories/  abstract repositories + sqlite/ implementations (SQL)
     errors/      database errors → app errors
   domain/        models, validation, progress, statistics, reports (pure Dart)
+    ai/          user data encoded as numbers for classification/prediction
   l10n/          English / Spanish texts
   routing/       paths and router (bottom navigation with 4 tabs)
   ui/            one folder per feature: screen + view model

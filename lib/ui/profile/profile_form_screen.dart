@@ -6,6 +6,7 @@ import '../../data/repositories/profile_repository.dart';
 import '../../domain/models/enums.dart';
 import '../../domain/models/user_profile.dart';
 import '../../domain/validation.dart';
+import '../../routing/routes.dart';
 import '../../utils/units.dart';
 import '../core/app_theme.dart';
 import '../core/labels.dart';
@@ -97,6 +98,7 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
     final l10n = context.l10n;
+    final router = GoRouter.of(context);
     final error = await vm.save(
       UserProfile(
         displayName: _name.text.trim(),
@@ -109,11 +111,17 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
         weightUnit: _unit,
       ),
     );
+    if (error == null && widget.isOnboarding) {
+      // First launch: continue with the training questionnaire ("Later"
+      // goes to the app; a reminder stays on Routines).
+      router
+        ..go(Routes.routines)
+        ..push(Routes.trainingProfile);
+      return;
+    }
     if (!mounted) return;
     showMessage(context, error == null ? l10n.profileSaved : l10n.error(error));
-    if (error == null && !widget.isOnboarding && context.canPop()) {
-      context.pop();
-    }
+    if (error == null && context.canPop()) context.pop();
   }
 
   @override

@@ -11,6 +11,7 @@ import '../core/app_theme.dart';
 import '../core/labels.dart';
 import '../core/widgets/dialogs.dart';
 import '../core/widgets/state_views.dart';
+import '../training_profile/training_profile_banner.dart';
 import 'routine_list_view_model.dart';
 
 enum _Action { edit, archive, restore, delete }
@@ -158,40 +159,47 @@ class _RoutineListScreenState extends State<RoutineListScreen> {
                 icon: const Icon(Icons.add),
                 label: Text(l10n.routineFab),
               ),
-        body: StateSwitcher(
-          state: vm.state,
-          onRetry: vm.load,
-          empty: vm.showArchived
-              ? EmptyView(
-                  message: l10n.noArchivedRoutines,
-                  icon: Icons.inventory_2_outlined,
-                )
-              : EmptyView(
-                  message: l10n.noRoutines,
-                  icon: Icons.fitness_center,
-                  actionLabel: l10n.createRoutine,
-                  onAction: _create,
-                ),
-          loaded: (routines) => RefreshIndicator(
-            onRefresh: vm.load,
-            child: ListView.builder(
-              padding: const EdgeInsets.only(top: AppTheme.space2, bottom: 96),
-              itemCount: routines.length,
-              itemBuilder: (context, i) => FadeSlideIn(
-                key: ValueKey(routines[i].id),
-                index: i,
-                child: _RoutineCard(
-                  routine: routines[i],
-                  onTap: routines[i].archived ? null : () => _open(routines[i]),
-                  onAction: (a) => _onAction(a, routines[i]),
-                ),
-              ),
-            ),
-          ),
+        body: Column(
+          children: [
+            if (!vm.showArchived) const TrainingProfileBanner(),
+            Expanded(child: _list(l10n)),
+          ],
         ),
       ),
     );
   }
+
+  Widget _list(AppLocalizations l10n) => StateSwitcher(
+    state: vm.state,
+    onRetry: vm.load,
+    empty: vm.showArchived
+        ? EmptyView(
+            message: l10n.noArchivedRoutines,
+            icon: Icons.inventory_2_outlined,
+          )
+        : EmptyView(
+            message: l10n.noRoutines,
+            icon: Icons.fitness_center,
+            actionLabel: l10n.createRoutine,
+            onAction: _create,
+          ),
+    loaded: (routines) => RefreshIndicator(
+      onRefresh: vm.load,
+      child: ListView.builder(
+        padding: const EdgeInsets.only(top: AppTheme.space2, bottom: 96),
+        itemCount: routines.length,
+        itemBuilder: (context, i) => FadeSlideIn(
+          key: ValueKey(routines[i].id),
+          index: i,
+          child: _RoutineCard(
+            routine: routines[i],
+            onTap: routines[i].archived ? null : () => _open(routines[i]),
+            onAction: (a) => _onAction(a, routines[i]),
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 class _RoutineCard extends StatelessWidget {

@@ -718,7 +718,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get databaseInfo =>
-      'Todo se guarda en este dispositivo en cuatro tablas relacionadas.';
+      'Todo se guarda en este dispositivo en tablas relacionadas.';
 
   @override
   String tableRows(int count) {
@@ -758,7 +758,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get deleteAllDataMessage =>
-      'Se borran de este dispositivo todas las rutinas, ejercicios, series y tu perfil. No se puede deshacer.';
+      'Se borran de este dispositivo todas las rutinas, ejercicios, series, tu perfil y tus datos de entrenamiento. No se puede deshacer.';
 
   @override
   String get about => 'Acerca de';
@@ -766,4 +766,387 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get aboutText =>
       'Registro personal de gimnasio. Funciona sin internet; tus datos nunca salen de este dispositivo.';
+
+  @override
+  String get trainingProfile => 'Perfil de entrenamiento';
+
+  @override
+  String get tpIntro =>
+      'Unas preguntas para que la app adapte tu plan. Toma unos dos minutos.';
+
+  @override
+  String get later => 'Más tarde';
+
+  @override
+  String get next => 'Siguiente';
+
+  @override
+  String get back => 'Atrás';
+
+  @override
+  String get finish => 'Terminar';
+
+  @override
+  String stepOf(int step, int total) {
+    return 'Paso $step de $total';
+  }
+
+  @override
+  String get tpStepLifestyle => 'Tu día';
+
+  @override
+  String get tpStepLifestyleInfo =>
+      'El trabajo, el sueño y el movimiento diario cambian cuánto entrenamiento puedes recuperar.';
+
+  @override
+  String get tpStepAvailability => 'Tu tiempo';
+
+  @override
+  String get tpStepAvailabilityInfo =>
+      'Elige los días que puedes entrenar y cuánto tiempo tienes.';
+
+  @override
+  String get tpStepHealth => 'Experiencia y salud';
+
+  @override
+  String get tpStepHealthInfo =>
+      'Para que el plan se ajuste a tu nivel y cuide lo que te duele.';
+
+  @override
+  String get tpStepStrength => 'Tu fuerza';
+
+  @override
+  String get workSchedule => 'Horario de trabajo';
+
+  @override
+  String get scheduleDay => 'De día';
+
+  @override
+  String get scheduleNight => 'Turno noche';
+
+  @override
+  String get scheduleRotating => 'Turnos rotativos';
+
+  @override
+  String get scheduleFlexible => 'Flexible';
+
+  @override
+  String get scheduleNone => 'No trabajo';
+
+  @override
+  String get occupationActivity =>
+      'En el trabajo pasas la mayor parte del tiempo…';
+
+  @override
+  String get occupationSedentary => 'Sentado';
+
+  @override
+  String get occupationStanding => 'De pie o caminando';
+
+  @override
+  String get occupationPhysical => 'Haciendo trabajo físico';
+
+  @override
+  String get workHours => 'Horas de trabajo o estudio por semana';
+
+  @override
+  String hoursPerWeek(int count) {
+    return '$count h / semana';
+  }
+
+  @override
+  String get sleepHours => 'Sueño por noche';
+
+  @override
+  String hoursValue(String value) {
+    return '$value h';
+  }
+
+  @override
+  String get dailySteps => 'Pasos por día (promedio)';
+
+  @override
+  String get dailyStepsHint =>
+      '¿No lo sabes? La app de salud de tu teléfono lo muestra.';
+
+  @override
+  String stepsValue(String value) {
+    return '$value pasos';
+  }
+
+  @override
+  String get availableDays => 'Días que puedes entrenar';
+
+  @override
+  String get errPickDay => 'Elige al menos un día';
+
+  @override
+  String get sessionLength => 'Tiempo por sesión';
+
+  @override
+  String minutesValue(int count) {
+    return '$count min';
+  }
+
+  @override
+  String weeklySummary(int days, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days días',
+      one: '1 día',
+    );
+    return '$_temp0 · $minutes min por semana';
+  }
+
+  @override
+  String get levelBeginnerInfo =>
+      'Nuevo en el gimnasio, o menos de 6 meses entrenando con regularidad';
+
+  @override
+  String get levelIntermediateInfo =>
+      'De 6 meses a 2 años entrenando con regularidad';
+
+  @override
+  String get levelAdvancedInfo =>
+      'Más de 2 años, conoces bien tus levantamientos';
+
+  @override
+  String get injuries => 'Lesiones o dolores';
+
+  @override
+  String get injuriesInfo =>
+      'Marca las zonas que te duelen o limitan. Déjalo vacío si no tienes.';
+
+  @override
+  String get severity => 'Gravedad';
+
+  @override
+  String get severityMild => 'Leve';
+
+  @override
+  String get severityModerate => 'Moderada';
+
+  @override
+  String get severitySevere => 'Grave';
+
+  @override
+  String get injuryNotes => 'Notas (opcional)';
+
+  @override
+  String get areaNeck => 'Cuello';
+
+  @override
+  String get areaShoulder => 'Hombro';
+
+  @override
+  String get areaElbow => 'Codo';
+
+  @override
+  String get areaWrist => 'Muñeca';
+
+  @override
+  String get areaUpperBack => 'Espalda alta';
+
+  @override
+  String get areaLowerBack => 'Espalda baja';
+
+  @override
+  String get areaHip => 'Cadera';
+
+  @override
+  String get areaKnee => 'Rodilla';
+
+  @override
+  String get areaAnkle => 'Tobillo';
+
+  @override
+  String get areaOther => 'Otra zona';
+
+  @override
+  String get activities => 'Deportes y cardio que te gustan';
+
+  @override
+  String get activitiesInfo =>
+      'Opcional. Sirve para sugerirte cardio que de verdad harás.';
+
+  @override
+  String get kindCardio => 'Cardio';
+
+  @override
+  String get kindSport => 'Deportes';
+
+  @override
+  String get activityWalking => 'Caminar';
+
+  @override
+  String get activityRunning => 'Correr';
+
+  @override
+  String get activityCycling => 'Ciclismo';
+
+  @override
+  String get activitySwimming => 'Natación';
+
+  @override
+  String get activityRowing => 'Remo';
+
+  @override
+  String get activityElliptical => 'Elíptica';
+
+  @override
+  String get activityJumpRope => 'Saltar la cuerda';
+
+  @override
+  String get activityHiking => 'Senderismo';
+
+  @override
+  String get activityFootball => 'Fútbol';
+
+  @override
+  String get activityBasketball => 'Básquet';
+
+  @override
+  String get activityVolleyball => 'Vóley';
+
+  @override
+  String get activityTennis => 'Tenis';
+
+  @override
+  String get activityMartialArts => 'Artes marciales';
+
+  @override
+  String get activityDancing => 'Baile';
+
+  @override
+  String get activityYoga => 'Yoga';
+
+  @override
+  String get movementSquat => 'Sentadilla';
+
+  @override
+  String get movementBenchPress => 'Press de banca';
+
+  @override
+  String get movementDeadlift => 'Peso muerto';
+
+  @override
+  String get movementOverheadPress => 'Press militar';
+
+  @override
+  String get movementBarbellRow => 'Remo con barra';
+
+  @override
+  String get movementGobletSquat => 'Sentadilla goblet';
+
+  @override
+  String get movementDumbbellBenchPress => 'Press de banca con mancuernas';
+
+  @override
+  String get movementDumbbellRomanianDeadlift =>
+      'Peso muerto rumano con mancuernas';
+
+  @override
+  String get movementDumbbellShoulderPress => 'Press de hombros con mancuernas';
+
+  @override
+  String get movementDumbbellRow => 'Remo con mancuerna a una mano';
+
+  @override
+  String get strengthLiftsInfo =>
+      'Ingresa una serie de trabajo reciente de los levantamientos que haces: un peso y las repeticiones que logras con buena técnica. Omite los que no haces.';
+
+  @override
+  String get errAtLeastOneLift => 'Completa al menos un movimiento';
+
+  @override
+  String get errFillBoth => 'Ingresa peso y repeticiones';
+
+  @override
+  String estimatedOneRepMax(String value) {
+    return '1RM est. $value';
+  }
+
+  @override
+  String get accessoriesInfo =>
+      'Los ejercicios accesorios empezarán con un peso medio-bajo. Luego podrás marcarlos como muy livianos o muy pesados.';
+
+  @override
+  String get calibrationTitle => 'Sesión de calibración';
+
+  @override
+  String calibrationIntro(int reps) {
+    return 'En lugar de adivinar tu fuerza, tu primera sesión es una prueba ligera de cinco movimientos. En cada uno: calienta, elige un peso que se sienta fácil, haz $reps repeticiones lentas y dinos cuántas más podrías haber hecho.';
+  }
+
+  @override
+  String get calibrationSafety =>
+      'Nunca pruebes tu máximo. Detente si algo te duele.';
+
+  @override
+  String get calibrationPlan => 'Planificar mi sesión de calibración';
+
+  @override
+  String get calibrationRecord => 'Registrar calibración';
+
+  @override
+  String get calibrationRecordInfo =>
+      'Anota lo que hiciste. Omite un movimiento si no pudiste hacerlo.';
+
+  @override
+  String get perDumbbell => 'por mancuerna';
+
+  @override
+  String get rirQuestion => '¿Cuántas repeticiones más podrías haber hecho?';
+
+  @override
+  String get rirTooClose =>
+      'Eso estuvo cerca de tu límite. El plan empezará más liviano.';
+
+  @override
+  String get calibrationSaved =>
+      'Calibración guardada: tu base de fuerza está lista.';
+
+  @override
+  String calibrationDone(String date) {
+    return 'Calibrado el $date';
+  }
+
+  @override
+  String get tpBannerTitle => 'Completa tu perfil de entrenamiento';
+
+  @override
+  String get tpBannerText =>
+      'Dos minutos de preguntas para que la app te clasifique y prediga tu progreso.';
+
+  @override
+  String get start => 'Empezar';
+
+  @override
+  String get calibrationBannerTitle => 'Calibración pendiente';
+
+  @override
+  String get calibrationBannerText =>
+      'Haz la sesión de prueba ligera y luego registra cómo te fue.';
+
+  @override
+  String get record => 'Registrar';
+
+  @override
+  String get tpNotAnswered => 'Aún sin completar';
+
+  @override
+  String get tpSaved => 'Perfil de entrenamiento guardado';
+
+  @override
+  String injuryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lesiones',
+      one: '1 lesión',
+      zero: 'Sin lesiones',
+    );
+    return '$_temp0';
+  }
 }
