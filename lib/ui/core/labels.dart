@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../data/errors/app_exception.dart';
 import '../../domain/models/enums.dart';
 import '../../domain/models/exercise.dart';
+import '../../domain/models/training_enums.dart';
 import '../../domain/reports.dart';
 import '../../domain/statistics.dart';
 import '../../domain/validation.dart';
@@ -155,6 +156,76 @@ extension Labels on AppLocalizations {
     (final int s, null) => targetSetsOnly(s),
     (null, final int r) => targetRepsOnly(r),
     (null, null) => null,
+  };
+
+  String levelInfo(ExperienceLevel value) => switch (value) {
+    ExperienceLevel.beginner => levelBeginnerInfo,
+    ExperienceLevel.intermediate => levelIntermediateInfo,
+    ExperienceLevel.advanced => levelAdvancedInfo,
+  };
+
+  String schedule(WorkSchedule value) => switch (value) {
+    WorkSchedule.day => scheduleDay,
+    WorkSchedule.night => scheduleNight,
+    WorkSchedule.rotating => scheduleRotating,
+    WorkSchedule.flexible => scheduleFlexible,
+    WorkSchedule.none => scheduleNone,
+  };
+
+  String occupation(OccupationActivity value) => switch (value) {
+    OccupationActivity.sedentary => occupationSedentary,
+    OccupationActivity.standing => occupationStanding,
+    OccupationActivity.physical => occupationPhysical,
+  };
+
+  String area(BodyArea value) => switch (value) {
+    BodyArea.neck => areaNeck,
+    BodyArea.shoulder => areaShoulder,
+    BodyArea.elbow => areaElbow,
+    BodyArea.wrist => areaWrist,
+    BodyArea.upperBack => areaUpperBack,
+    BodyArea.lowerBack => areaLowerBack,
+    BodyArea.hip => areaHip,
+    BodyArea.knee => areaKnee,
+    BodyArea.ankle => areaAnkle,
+    BodyArea.other => areaOther,
+  };
+
+  String severityLabel(InjurySeverity value) => switch (value) {
+    InjurySeverity.mild => severityMild,
+    InjurySeverity.moderate => severityModerate,
+    InjurySeverity.severe => severitySevere,
+  };
+
+  String activity(ActivityType value) => switch (value) {
+    ActivityType.walking => activityWalking,
+    ActivityType.running => activityRunning,
+    ActivityType.cycling => activityCycling,
+    ActivityType.swimming => activitySwimming,
+    ActivityType.rowing => activityRowing,
+    ActivityType.elliptical => activityElliptical,
+    ActivityType.jumpRope => activityJumpRope,
+    ActivityType.hiking => activityHiking,
+    ActivityType.football => activityFootball,
+    ActivityType.basketball => activityBasketball,
+    ActivityType.volleyball => activityVolleyball,
+    ActivityType.tennis => activityTennis,
+    ActivityType.martialArts => activityMartialArts,
+    ActivityType.dancing => activityDancing,
+    ActivityType.yoga => activityYoga,
+  };
+
+  String movement(Movement value) => switch (value) {
+    Movement.squat => movementSquat,
+    Movement.benchPress => movementBenchPress,
+    Movement.deadlift => movementDeadlift,
+    Movement.overheadPress => movementOverheadPress,
+    Movement.barbellRow => movementBarbellRow,
+    Movement.gobletSquat => movementGobletSquat,
+    Movement.dumbbellBenchPress => movementDumbbellBenchPress,
+    Movement.dumbbellRomanianDeadlift => movementDumbbellRomanianDeadlift,
+    Movement.dumbbellShoulderPress => movementDumbbellShoulderPress,
+    Movement.dumbbellRow => movementDumbbellRow,
   };
 
   /// The message for a failed repository call.

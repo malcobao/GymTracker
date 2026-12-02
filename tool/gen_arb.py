@@ -10,6 +10,7 @@ S = {}
 
 
 def k(key, en, es, ph=None):
+    assert key not in S, 'duplicate key: ' + key
     S[key] = (en, es, ph)
 
 
@@ -286,8 +287,8 @@ k('themeDark', 'Dark', 'Oscuro')
 k('accentColor', 'Accent color', 'Color de acento')
 k('weightUnit', 'Weight unit', 'Unidad de peso')
 k('databaseSection', 'Local database (SQLite)', 'Base de datos local (SQLite)')
-k('databaseInfo', 'Everything is stored on this device in four related tables.',
-  'Todo se guarda en este dispositivo en cuatro tablas relacionadas.')
+k('databaseInfo', 'Everything is stored on this device in related tables.',
+  'Todo se guarda en este dispositivo en tablas relacionadas.')
 k('tableRows', '{count, plural, =1{1 row} other{{count} rows}}',
   '{count, plural, =1{1 fila} other{{count} filas}}', {'count': I})
 k('tableProfile', 'profile — your profile', 'profile — tu perfil')
@@ -305,15 +306,158 @@ k('loadSampleDataInfo',
 k('sampleDataLoaded', 'Sample data loaded', 'Datos de ejemplo cargados')
 k('deleteAllData', 'Delete all data', 'Borrar todos los datos')
 k('deleteAllDataMessage',
-  'Every routine, exercise, set and your profile are deleted from this '
-  'device. This cannot be undone.',
-  'Se borran de este dispositivo todas las rutinas, ejercicios, series y tu '
-  'perfil. No se puede deshacer.')
+  'Every routine, exercise, set, your profile and your training data are '
+  'deleted from this device. This cannot be undone.',
+  'Se borran de este dispositivo todas las rutinas, ejercicios, series, tu '
+  'perfil y tus datos de entrenamiento. No se puede deshacer.')
 k('about', 'About', 'Acerca de')
 k('aboutText',
   'Personal gym tracker. Works offline; your data never leaves this device.',
   'Registro personal de gimnasio. Funciona sin internet; tus datos nunca '
   'salen de este dispositivo.')
+
+# training profile (user data for the AI features)
+k('trainingProfile', 'Training profile', 'Perfil de entrenamiento')
+k('tpIntro',
+  'A few questions so the app can tailor your plan. It takes about two minutes.',
+  'Unas preguntas para que la app adapte tu plan. Toma unos dos minutos.')
+k('later', 'Later', 'Más tarde')
+k('next', 'Next', 'Siguiente')
+k('back', 'Back', 'Atrás')
+k('finish', 'Finish', 'Terminar')
+k('stepOf', 'Step {step} of {total}', 'Paso {step} de {total}',
+  {'step': I, 'total': I})
+k('tpStepLifestyle', 'Your day', 'Tu día')
+k('tpStepLifestyleInfo',
+  'Work, sleep and everyday movement change how much training you can recover from.',
+  'El trabajo, el sueño y el movimiento diario cambian cuánto entrenamiento puedes recuperar.')
+k('tpStepAvailability', 'Your time', 'Tu tiempo')
+k('tpStepAvailabilityInfo', 'Choose the days you can train and how long you have.',
+  'Elige los días que puedes entrenar y cuánto tiempo tienes.')
+k('tpStepHealth', 'Experience and health', 'Experiencia y salud')
+k('tpStepHealthInfo', 'So the plan matches your level and protects what hurts.',
+  'Para que el plan se ajuste a tu nivel y cuide lo que te duele.')
+k('tpStepStrength', 'Your strength', 'Tu fuerza')
+k('workSchedule', 'Work schedule', 'Horario de trabajo')
+k('scheduleDay', 'Daytime', 'De día')
+k('scheduleNight', 'Night shift', 'Turno noche')
+k('scheduleRotating', 'Rotating shifts', 'Turnos rotativos')
+k('scheduleFlexible', 'Flexible', 'Flexible')
+k('scheduleNone', "I don't work", 'No trabajo')
+k('occupationActivity', 'At work you are mostly…', 'En el trabajo pasas la mayor parte del tiempo…')
+k('occupationSedentary', 'Sitting', 'Sentado')
+k('occupationStanding', 'Standing or walking', 'De pie o caminando')
+k('occupationPhysical', 'Doing physical work', 'Haciendo trabajo físico')
+k('workHours', 'Work or study hours per week', 'Horas de trabajo o estudio por semana')
+k('hoursPerWeek', '{count} h / week', '{count} h / semana', {'count': I})
+k('sleepHours', 'Sleep per night', 'Sueño por noche')
+k('hoursValue', '{value} h', '{value} h', {'value': T})
+k('dailySteps', 'Steps per day (average)', 'Pasos por día (promedio)')
+k('dailyStepsHint', "Not sure? Your phone's health app shows it.",
+  '¿No lo sabes? La app de salud de tu teléfono lo muestra.')
+k('stepsValue', '{value} steps', '{value} pasos', {'value': T})
+k('availableDays', 'Days you can train', 'Días que puedes entrenar')
+k('errPickDay', 'Choose at least one day', 'Elige al menos un día')
+k('sessionLength', 'Time per session', 'Tiempo por sesión')
+k('minutesValue', '{count} min', '{count} min', {'count': I})
+k('weeklySummary',
+  '{days, plural, =1{1 day} other{{days} days}} · {minutes} min per week',
+  '{days, plural, =1{1 día} other{{days} días}} · {minutes} min por semana',
+  {'days': I, 'minutes': I})
+k('levelBeginnerInfo', 'New to the gym, or under 6 months of regular training',
+  'Nuevo en el gimnasio, o menos de 6 meses entrenando con regularidad')
+k('levelIntermediateInfo', '6 months to 2 years of regular training',
+  'De 6 meses a 2 años entrenando con regularidad')
+k('levelAdvancedInfo', 'Over 2 years, you know your lifts well',
+  'Más de 2 años, conoces bien tus levantamientos')
+k('injuries', 'Injuries or pain', 'Lesiones o dolores')
+k('injuriesInfo', 'Select any area that hurts or limits you. Leave empty if none.',
+  'Marca las zonas que te duelen o limitan. Déjalo vacío si no tienes.')
+k('severity', 'Severity', 'Gravedad')
+k('severityMild', 'Mild', 'Leve')
+k('severityModerate', 'Moderate', 'Moderada')
+k('severitySevere', 'Severe', 'Grave')
+k('injuryNotes', 'Notes (optional)', 'Notas (opcional)')
+for key, en, es in [
+    ('Neck', 'Neck', 'Cuello'), ('Shoulder', 'Shoulder', 'Hombro'),
+    ('Elbow', 'Elbow', 'Codo'), ('Wrist', 'Wrist', 'Muñeca'),
+    ('UpperBack', 'Upper back', 'Espalda alta'),
+    ('LowerBack', 'Lower back', 'Espalda baja'), ('Hip', 'Hip', 'Cadera'),
+    ('Knee', 'Knee', 'Rodilla'), ('Ankle', 'Ankle', 'Tobillo'),
+    ('Other', 'Other', 'Otra zona')]:
+    k('area' + key, en, es)
+k('activities', 'Sports and cardio you enjoy', 'Deportes y cardio que te gustan')
+k('activitiesInfo', 'Optional. Used to suggest cardio you will actually do.',
+  'Opcional. Sirve para sugerirte cardio que de verdad harás.')
+k('kindCardio', 'Cardio', 'Cardio')
+k('kindSport', 'Sports', 'Deportes')
+for key, en, es in [
+    ('Walking', 'Walking', 'Caminar'), ('Running', 'Running', 'Correr'),
+    ('Cycling', 'Cycling', 'Ciclismo'), ('Swimming', 'Swimming', 'Natación'),
+    ('Rowing', 'Rowing', 'Remo'), ('Elliptical', 'Elliptical', 'Elíptica'),
+    ('JumpRope', 'Jump rope', 'Saltar la cuerda'),
+    ('Hiking', 'Hiking', 'Senderismo'), ('Football', 'Football', 'Fútbol'),
+    ('Basketball', 'Basketball', 'Básquet'),
+    ('Volleyball', 'Volleyball', 'Vóley'), ('Tennis', 'Tennis', 'Tenis'),
+    ('MartialArts', 'Martial arts', 'Artes marciales'),
+    ('Dancing', 'Dancing', 'Baile'), ('Yoga', 'Yoga', 'Yoga')]:
+    k('activity' + key, en, es)
+for key, en, es in [
+    ('Squat', 'Squat', 'Sentadilla'),
+    ('BenchPress', 'Bench press', 'Press de banca'),
+    ('Deadlift', 'Deadlift', 'Peso muerto'),
+    ('OverheadPress', 'Overhead press', 'Press militar'),
+    ('BarbellRow', 'Barbell row', 'Remo con barra'),
+    ('GobletSquat', 'Goblet squat', 'Sentadilla goblet'),
+    ('DumbbellBenchPress', 'Dumbbell bench press', 'Press de banca con mancuernas'),
+    ('DumbbellRomanianDeadlift', 'Dumbbell Romanian deadlift',
+     'Peso muerto rumano con mancuernas'),
+    ('DumbbellShoulderPress', 'Dumbbell shoulder press',
+     'Press de hombros con mancuernas'),
+    ('DumbbellRow', 'One-arm dumbbell row', 'Remo con mancuerna a una mano')]:
+    k('movement' + key, en, es)
+k('strengthLiftsInfo',
+  'Enter a recent working set for the lifts you do: a weight and the reps you can do with good form. Skip the ones you don\'t do.',
+  'Ingresa una serie de trabajo reciente de los levantamientos que haces: un peso y las repeticiones que logras con buena técnica. Omite los que no haces.')
+k('errAtLeastOneLift', 'Fill in at least one movement', 'Completa al menos un movimiento')
+k('errFillBoth', 'Enter both weight and reps', 'Ingresa peso y repeticiones')
+k('estimatedOneRepMax', 'Est. 1RM {value}', '1RM est. {value}', {'value': T})
+k('accessoriesInfo',
+  'Accessory exercises will start at a moderate-light weight. You can mark them as too light or too heavy later.',
+  'Los ejercicios accesorios empezarán con un peso medio-bajo. Luego podrás marcarlos como muy livianos o muy pesados.')
+k('calibrationTitle', 'Calibration session', 'Sesión de calibración')
+k('calibrationIntro',
+  'Instead of guessing your strength, your first session is a light test of five movements. For each one: warm up, pick a weight that feels easy, do {reps} slow reps and tell us how many more you could have done.',
+  'En lugar de adivinar tu fuerza, tu primera sesión es una prueba ligera de cinco movimientos. En cada uno: calienta, elige un peso que se sienta fácil, haz {reps} repeticiones lentas y dinos cuántas más podrías haber hecho.',
+  {'reps': I})
+k('calibrationSafety', 'Never test your maximum. Stop if anything hurts.',
+  'Nunca pruebes tu máximo. Detente si algo te duele.')
+k('calibrationPlan', 'Plan my calibration session', 'Planificar mi sesión de calibración')
+k('calibrationRecord', 'Record calibration', 'Registrar calibración')
+k('calibrationRecordInfo',
+  'Fill in what you did. Skip a movement if you could not do it.',
+  'Anota lo que hiciste. Omite un movimiento si no pudiste hacerlo.')
+k('perDumbbell', 'per dumbbell', 'por mancuerna')
+k('rirQuestion', 'How many more reps could you have done?',
+  '¿Cuántas repeticiones más podrías haber hecho?')
+k('rirTooClose', 'That was close to your limit. The plan will start lighter.',
+  'Eso estuvo cerca de tu límite. El plan empezará más liviano.')
+k('calibrationSaved', 'Calibration saved: your strength baseline is ready.',
+  'Calibración guardada: tu base de fuerza está lista.')
+k('calibrationDone', 'Calibrated on {date}', 'Calibrado el {date}', {'date': T})
+k('tpBannerTitle', 'Complete your training profile', 'Completa tu perfil de entrenamiento')
+k('tpBannerText',
+  'Two minutes of questions so the app can classify you and predict your progress.',
+  'Dos minutos de preguntas para que la app te clasifique y prediga tu progreso.')
+k('start', 'Start', 'Empezar')
+k('calibrationBannerTitle', 'Calibration pending', 'Calibración pendiente')
+k('calibrationBannerText', 'Do the light test session, then record how it went.',
+  'Haz la sesión de prueba ligera y luego registra cómo te fue.')
+k('record', 'Record', 'Registrar')
+k('tpNotAnswered', 'Not completed yet', 'Aún sin completar')
+k('tpSaved', 'Training profile saved', 'Perfil de entrenamiento guardado')
+k('injuryCount', '{count, plural, =0{No injuries} =1{1 injury} other{{count} injuries}}',
+  '{count, plural, =0{Sin lesiones} =1{1 lesión} other{{count} lesiones}}', {'count': I})
 
 en = {'@@locale': 'en'}
 es = {'@@locale': 'es'}

@@ -57,20 +57,32 @@ void main() {
   }
 
   group('schema', () {
-    test('has exactly the four tables, with foreign keys on', () async {
-      final tables = await db.rawQuery(
-        "SELECT name FROM sqlite_master WHERE type = 'table' "
-        "AND name NOT LIKE 'sqlite_%' ORDER BY name",
-      );
-      expect(tables.map((t) => t['name']), [
-        'exercises',
-        'profile',
-        'routines',
-        'workout_sets',
-      ]);
-      final fk = await db.rawQuery('PRAGMA foreign_keys');
-      expect(fk.first.values.first, 1);
-    });
+    test(
+      'has the log tables and the user-data tables, with foreign keys on',
+      () async {
+        final tables = await db.rawQuery(
+          "SELECT name FROM sqlite_master WHERE type = 'table' "
+          "AND name NOT LIKE 'sqlite_%' ORDER BY name",
+        );
+        expect(tables.map((t) => t['name']), [
+          'activity_types',
+          'calibration_sessions',
+          'calibration_sets',
+          'exercises',
+          'injuries',
+          'lifestyle',
+          'movements',
+          'preferred_activities',
+          'profile',
+          'routines',
+          'strength_baselines',
+          'training_availability',
+          'workout_sets',
+        ]);
+        final fk = await db.rawQuery('PRAGMA foreign_keys');
+        expect(fk.first.values.first, 1);
+      },
+    );
 
     test('CHECK constraints reject out-of-range values', () async {
       final routine = ok(await routines.createRoutine('Push'));

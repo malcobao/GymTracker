@@ -5,7 +5,7 @@ a file in the app's private folder on Android/iOS, and IndexedDB (SQLite
 compiled to WebAssembly) in the browser. The schema lives in
 [`lib/data/local/app_database.dart`](../lib/data/local/app_database.dart).
 
-## The four tables
+## Training log (version 1)
 
 ```text
 profile (1) ──< routines (N)        one owner, many training plans
@@ -22,8 +22,75 @@ exercises (1) ──< workout_sets (N)   every set lifted for an exercise
 
 Calculated, never stored: age, BMI, volume (weight × reps), estimated 1RM
 (Epley), every statistic and report. App preferences (language, theme,
-accent colour) are device settings kept in shared_preferences, so the
-database has exactly four tables.
+accent colour) are device settings kept in shared_preferences.
+
+## User data for the AI features (version 2)
+
+Everything the classification and prediction steps need to know about the
+user, beyond the basic profile (age, sex, height, weight, experience and
+goal are already in `profile`). Collected by the training-profile
+questionnaire (`ui/training_profile/`).
+
+```text
+profile (1) ──1 lifestyle                       work, sleep, steps
+profile (1) ──< training_availability (N)       one row per weekday
+profile (1) ──< injuries (N)                    one row per body area
+profile (1) ──< preferred_activities >── activity_types   (lookup, M:N)
+profile (1) ──< strength_baselines   >── movements        (lookup)
+profile (1) ──< calibration_sessions (1) ──< calibration_sets >── movements
+```
+
+| Table | What one row is | Key columns |
+| --- | --- | --- |
+| `activity_types` | Lookup (15 seeded rows): a cardio activity or sport | `code` PK, `kind` (cardio/sport), `met` (approx. energy cost) |
+| `movements` | Lookup (10 seeded rows): a lift used to measure strength | `code` PK, `kind` (compound/calibration), `pattern` (squat, hinge, horizontal/vertical push, horizontal pull) |
+| `lifestyle` | The user's day (1:1 with profile) | `profile_id` PK/FK, work schedule, occupation activity, work hours/week, sleep hours, daily steps |
+| `training_availability` | A weekday the user can train | PK (`profile_id`, `weekday` 1–7), `minutes` 15–240 |
+| `injuries` | A current injury or pain | `profile_id` FK, `body_area`, `severity`, `notes`; UNIQUE (`profile_id`, `body_area`) |
+| `preferred_activities` | Profile ↔ activity (many-to-many) | PK (`profile_id`, `activity_code` → `activity_types`) |
+| `strength_baselines` | Best known working set per movement | PK (`profile_id`, `movement_code` → `movements`), weight, reps, `rir`, `source` (reported/calibration/estimated), `feedback` (too_light/ok/too_heavy) |
+| `calibration_sessions` | A beginner's light test session | `profile_id` FK, `status` (planned/completed), `completed_on`; at most one planned (partial UNIQUE index) |
+| `calibration_sets` | One measured set of a calibration | PK (`session_id`, `movement_code`), weight, reps, `rir` 0–5 |
+
+Why it is shaped this way:
+
+* **Normalized**: lists are child tables (days, injuries, activities,
+  baselines), never comma-separated text, so each value has a CHECK or a
+  FOREIGN KEY. Activities and movements are lookup tables so a code can't be
+  misspelled and they carry data the AI steps use (`met`, `pattern`).
+* **Availability per weekday** (not "3 days × 60 min"): the routine
+  generator can place sessions on real days, and each day can later have
+  its own duration without a schema change.
+* **Raw observations vs. estimates**: `calibration_sets` keeps what the
+  beginner actually lifted; `strength_baselines` keeps the current best
+  estimate per movement (from the user, a calibration, or the app). Typed
+  lifts are replaced on each save; measured ones are kept.
+* **Strength without testing a maximum**: estimated 1RM = Epley on
+  `reps + rir` (reps in reserve count as reps the user could have done).
+* **Answered vs. empty**: the questionnaire saves everything in one
+  transaction, so a `lifestyle` row means every answer is final (no injury
+  rows = "no injuries").
+* Everything belongs to the profile (`ON DELETE CASCADE`), so "Delete all
+  data" removes it too; lookup tables stay.
+
+`domain/ai/user_features.dart` turns the profile and these tables into a
+map of numbers (age, BMI, weekly minutes, sleep, shift work, injury
+severity, relative strength per lift…), the input of the classification and
+prediction steps.
+
+**Extension points** (not built here): the goals onboarding adds its own
+table(s) next to these and a step to `TrainingStep` in the questionnaire;
+the routine generator writes `source = 'estimated'` baselines for accessory
+exercises and reads `feedback`.
+
+## Migrations
+
+`AppDatabase.migrations` maps each version to its SQL. A new install runs
+them all in order; an existing database runs only the missing ones
+(`onUpgrade`), inside one transaction, so a failed upgrade changes nothing.
+Version 2 only adds tables, so every existing row is kept (tested against a
+real version-1 database file, and the upgraded schema is compared with a
+fresh install).
 
 ## Integrity rules (enforced by SQLite itself)
 
@@ -33,7 +100,7 @@ database has exactly four tables.
 | A set must belong to an existing exercise, an exercise to an existing routine | `REFERENCES … ` on every child column, `NOT NULL` |
 | Deleting a routine deletes its exercises | `exercises.routine_id … ON DELETE CASCADE` |
 | History is never deleted by accident | `workout_sets.exercise_id … ON DELETE RESTRICT`: deleting an exercise (or a routine whose exercises) has sets fails |
-| Valid values | `CHECK` on every column: name length 1–60, height 50–272 cm, body weight 20–400 kg, weight 0–1000 kg, reps 1–200, target sets 1–20, target reps 1–100, enum values, date format |
+| Valid values | `CHECK` on every column: name length 1–60, height 50–272 cm, body weight 20–400 kg, weight 0–1000 kg, reps 1–200, target sets 1–20, target reps 1–100, enum values, date format; v2: sleep 3–14 h, steps 0–60,000, work 0–100 h/week, 15–240 min per day, weekday 1–7, baseline reps 1–20, RIR 0–5 |
 | One profile | `CHECK (id = 1)` |
 | No duplicate names | `UNIQUE` index on `(profile_id, name COLLATE NOCASE) WHERE archived_at IS NULL` (and per routine for exercises) |
 | No duplicate set numbers | `UNIQUE (exercise_id, performed_on, set_number)` |

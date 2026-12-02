@@ -376,7 +376,7 @@
   "accentColor": "Accent color",
   "weightUnit": "Weight unit",
   "databaseSection": "Local database (SQLite)",
-  "databaseInfo": "Everything is stored on this device in four related tables.",
+  "databaseInfo": "Everything is stored on this device in related tables.",
   "tableRows": "{count, plural, =1{1 row} other{{count} rows}}",
   "@tableRows": {
     "placeholders": {
@@ -393,7 +393,193 @@
   "loadSampleDataInfo": "Adds 3 routines and 8 weeks of workouts to try the statistics and reports.",
   "sampleDataLoaded": "Sample data loaded",
   "deleteAllData": "Delete all data",
-  "deleteAllDataMessage": "Every routine, exercise, set and your profile are deleted from this device. This cannot be undone.",
+  "deleteAllDataMessage": "Every routine, exercise, set, your profile and your training data are deleted from this device. This cannot be undone.",
   "about": "About",
-  "aboutText": "Personal gym tracker. Works offline; your data never leaves this device."
+  "aboutText": "Personal gym tracker. Works offline; your data never leaves this device.",
+  "trainingProfile": "Training profile",
+  "tpIntro": "A few questions so the app can tailor your plan. It takes about two minutes.",
+  "later": "Later",
+  "next": "Next",
+  "back": "Back",
+  "finish": "Finish",
+  "stepOf": "Step {step} of {total}",
+  "@stepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tpStepLifestyle": "Your day",
+  "tpStepLifestyleInfo": "Work, sleep and everyday movement change how much training you can recover from.",
+  "tpStepAvailability": "Your time",
+  "tpStepAvailabilityInfo": "Choose the days you can train and how long you have.",
+  "tpStepHealth": "Experience and health",
+  "tpStepHealthInfo": "So the plan matches your level and protects what hurts.",
+  "tpStepStrength": "Your strength",
+  "workSchedule": "Work schedule",
+  "scheduleDay": "Daytime",
+  "scheduleNight": "Night shift",
+  "scheduleRotating": "Rotating shifts",
+  "scheduleFlexible": "Flexible",
+  "scheduleNone": "I don't work",
+  "occupationActivity": "At work you are mostly…",
+  "occupationSedentary": "Sitting",
+  "occupationStanding": "Standing or walking",
+  "occupationPhysical": "Doing physical work",
+  "workHours": "Work or study hours per week",
+  "hoursPerWeek": "{count} h / week",
+  "@hoursPerWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sleepHours": "Sleep per night",
+  "hoursValue": "{value} h",
+  "@hoursValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "dailySteps": "Steps per day (average)",
+  "dailyStepsHint": "Not sure? Your phone's health app shows it.",
+  "stepsValue": "{value} steps",
+  "@stepsValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "availableDays": "Days you can train",
+  "errPickDay": "Choose at least one day",
+  "sessionLength": "Time per session",
+  "minutesValue": "{count} min",
+  "@minutesValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weeklySummary": "{days, plural, =1{1 day} other{{days} days}} · {minutes} min per week",
+  "@weeklySummary": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "levelBeginnerInfo": "New to the gym, or under 6 months of regular training",
+  "levelIntermediateInfo": "6 months to 2 years of regular training",
+  "levelAdvancedInfo": "Over 2 years, you know your lifts well",
+  "injuries": "Injuries or pain",
+  "injuriesInfo": "Select any area that hurts or limits you. Leave empty if none.",
+  "severity": "Severity",
+  "severityMild": "Mild",
+  "severityModerate": "Moderate",
+  "severitySevere": "Severe",
+  "injuryNotes": "Notes (optional)",
+  "areaNeck": "Neck",
+  "areaShoulder": "Shoulder",
+  "areaElbow": "Elbow",
+  "areaWrist": "Wrist",
+  "areaUpperBack": "Upper back",
+  "areaLowerBack": "Lower back",
+  "areaHip": "Hip",
+  "areaKnee": "Knee",
+  "areaAnkle": "Ankle",
+  "areaOther": "Other",
+  "activities": "Sports and cardio you enjoy",
+  "activitiesInfo": "Optional. Used to suggest cardio you will actually do.",
+  "kindCardio": "Cardio",
+  "kindSport": "Sports",
+  "activityWalking": "Walking",
+  "activityRunning": "Running",
+  "activityCycling": "Cycling",
+  "activitySwimming": "Swimming",
+  "activityRowing": "Rowing",
+  "activityElliptical": "Elliptical",
+  "activityJumpRope": "Jump rope",
+  "activityHiking": "Hiking",
+  "activityFootball": "Football",
+  "activityBasketball": "Basketball",
+  "activityVolleyball": "Volleyball",
+  "activityTennis": "Tennis",
+  "activityMartialArts": "Martial arts",
+  "activityDancing": "Dancing",
+  "activityYoga": "Yoga",
+  "movementSquat": "Squat",
+  "movementBenchPress": "Bench press",
+  "movementDeadlift": "Deadlift",
+  "movementOverheadPress": "Overhead press",
+  "movementBarbellRow": "Barbell row",
+  "movementGobletSquat": "Goblet squat",
+  "movementDumbbellBenchPress": "Dumbbell bench press",
+  "movementDumbbellRomanianDeadlift": "Dumbbell Romanian deadlift",
+  "movementDumbbellShoulderPress": "Dumbbell shoulder press",
+  "movementDumbbellRow": "One-arm dumbbell row",
+  "strengthLiftsInfo": "Enter a recent working set for the lifts you do: a weight and the reps you can do with good form. Skip the ones you don't do.",
+  "errAtLeastOneLift": "Fill in at least one movement",
+  "errFillBoth": "Enter both weight and reps",
+  "estimatedOneRepMax": "Est. 1RM {value}",
+  "@estimatedOneRepMax": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "accessoriesInfo": "Accessory exercises will start at a moderate-light weight. You can mark them as too light or too heavy later.",
+  "calibrationTitle": "Calibration session",
+  "calibrationIntro": "Instead of guessing your strength, your first session is a light test of five movements. For each one: warm up, pick a weight that feels easy, do {reps} slow reps and tell us how many more you could have done.",
+  "@calibrationIntro": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "calibrationSafety": "Never test your maximum. Stop if anything hurts.",
+  "calibrationPlan": "Plan my calibration session",
+  "calibrationRecord": "Record calibration",
+  "calibrationRecordInfo": "Fill in what you did. Skip a movement if you could not do it.",
+  "perDumbbell": "per dumbbell",
+  "rirQuestion": "How many more reps could you have done?",
+  "rirTooClose": "That was close to your limit. The plan will start lighter.",
+  "calibrationSaved": "Calibration saved: your strength baseline is ready.",
+  "calibrationDone": "Calibrated on {date}",
+  "@calibrationDone": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tpBannerTitle": "Complete your training profile",
+  "tpBannerText": "Two minutes of questions so the app can classify you and predict your progress.",
+  "start": "Start",
+  "calibrationBannerTitle": "Calibration pending",
+  "calibrationBannerText": "Do the light test session, then record how it went.",
+  "record": "Record",
+  "tpNotAnswered": "Not completed yet",
+  "tpSaved": "Training profile saved",
+  "injuryCount": "{count, plural, =0{No injuries} =1{1 injury} other{{count} injuries}}",
+  "@injuryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
